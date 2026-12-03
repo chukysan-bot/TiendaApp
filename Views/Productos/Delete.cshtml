@@ -1,0 +1,29 @@
+@model TiendaApp.Models.Producto
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<h1>Eliminar Producto</h1>
+<h3>¿Seguro que deseas eliminar este producto?</h3>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Precio)</dt>
+    <dd class="col-sm-9">@Model.Precio.ToString("0.00")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Stock)</dt>
+    <dd class="col-sm-9">@Model.Stock</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaVencimiento)</dt>
+    <dd class="col-sm-9">@Model.FechaVencimiento.ToString("yyyy-MM-dd")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
