@@ -39,6 +39,9 @@ public class ProductosController : Controller
     {
         if (ModelState.IsValid)
         {
+            // Npgsql exige Kind=Utc para columnas timestamp with time zone
+            producto.FechaVencimiento = DateTime.SpecifyKind(producto.FechaVencimiento, DateTimeKind.Utc);
+
             _context.Add(producto);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -78,6 +81,8 @@ public class ProductosController : Controller
         {
             try
             {
+                producto.FechaVencimiento = DateTime.SpecifyKind(producto.FechaVencimiento, DateTimeKind.Utc);
+
                 _context.Update(producto);
                 await _context.SaveChangesAsync();
             }
