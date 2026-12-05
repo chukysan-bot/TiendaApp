@@ -26,6 +26,22 @@ public class ProductosController : Controller
         return View(productos);
     }
 
+    // RUTA SEO-FRIENDLY (ODS 9): Usa Attribute Routing para definir una URL legible
+    // y descriptiva para campañas locales, mejorando su difusión y visibilidad web.
+    [Route("promociones-del-mes/barrio-norte")]
+    public async Task<IActionResult> OfertasEspeciales()
+    {
+        ViewData["Message"] = "Ofertas exclusivas para los vecinos del barrio.";
+
+        // Filtramos con LINQ ordenando por precio para mostrar opciones destacadas
+        var productosOferta = await _context.Productos
+            .AsNoTracking()
+            .OrderBy(p => p.Precio)
+            .ToListAsync();
+
+        return View(productosOferta);
+    }
+
     // CREATE (GET): Muestra el formulario de creación
     public IActionResult Create()
     {
